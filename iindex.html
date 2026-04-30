@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loja NTP Store</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body {margin:0;font-family:Montserrat;background:#0a0a0a;color:#fff;}
+
+header {
+display:flex;justify-content:space-between;
+padding:15px;background:#000;
+position:sticky;top:0;
+}
+
+.logo {color:red;font-weight:bold;font-size:20px;}
+
+.cart {
+cursor:pointer;
+background:red;
+padding:8px 15px;
+border-radius:5px;
+}
+
+.hero {
+height:50vh;
+display:flex;
+align-items:center;
+justify-content:center;
+background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.9)),
+url('https://images.unsplash.com/photo-1607083206869-4c7672e72a8a') center/cover;
+text-align:center;
+}
+
+.hero h1 {font-size:30px;}
+
+.products {
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+padding:20px;
+}
+
+.product {
+background:#1a1a1a;
+padding:15px;
+border-radius:10px;
+text-align:center;
+}
+
+.product img {
+width:100%;
+border-radius:10px;
+}
+
+.product button {
+margin-top:10px;
+background:red;
+border:none;
+padding:10px;
+color:white;
+cursor:pointer;
+}
+
+.cart-box {
+position:fixed;
+right:0;
+top:0;
+width:300px;
+height:100%;
+background:#111;
+padding:15px;
+display:none;
+overflow:auto;
+}
+
+.checkout {
+background:green;
+padding:10px;
+text-align:center;
+margin-top:10px;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">NTP STORE</div>
+<div class="cart" onclick="toggleCart()">🛒 Carrinho (<span id="count">0</span>)</div>
+</header>
+
+<section class="hero">
+<h1>🔥 Ofertas Exclusivas Dropshipping</h1>
+</section>
+
+<section class="products">
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8">
+<h3>Fone Bluetooth</h3>
+<p>R$ 79,90</p>
+<button onclick="addCart('Fone Bluetooth',79.9)">Comprar</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1585386959984-a41552231658">
+<h3>Relógio Smart</h3>
+<p>R$ 129,90</p>
+<button onclick="addCart('Relógio Smart',129.9)">Comprar</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1606813909353-8a36c1b8d2d8">
+<h3>Luminária LED</h3>
+<p>R$ 59,90</p>
+<button onclick="addCart('Luminária LED',59.9)">Comprar</button>
+</div>
+
+</section>
+
+<div class="cart-box" id="cartBox">
+<h2>🛒 Carrinho</h2>
+<div id="items"></div>
+<div class="checkout" onclick="checkout()">Finalizar Pedido</div>
+</div>
+
+<script>
+let cart = [];
+
+function toggleCart(){
+document.getElementById("cartBox").style.display =
+document.getElementById("cartBox").style.display == "block" ? "none" : "block";
+}
+
+function addCart(name,price){
+cart.push({name,price});
+updateCart();
+}
+
+function updateCart(){
+let items = document.getElementById("items");
+items.innerHTML = "";
+let total = 0;
+
+cart.forEach(p=>{
+items.innerHTML += `<p>${p.name} - R$ ${p.price}</p>`;
+total += p.price;
+});
+
+items.innerHTML += `<hr>Total: R$ ${total.toFixed(2)}`;
+document.getElementById("count").innerText = cart.length;
+}
+
+function checkout(){
+let msg = "Pedido:%0A";
+cart.forEach(p=>{
+msg += `${p.name} - R$ ${p.price}%0A`;
+});
+window.open("https://wa.me/5599999999999?text="+msg);
+}
+</script>
+
+</body>
+</html>
